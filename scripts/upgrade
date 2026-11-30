@@ -77,6 +77,7 @@ fi
 
 ynh_app_setting_set_default --key=stop_apps --value=0
 ynh_app_setting_set_default --key=backup_core_only --value=0
+ynh_app_setting_set_default --key=custom --value=0
 
 #=================================================
 # INSTALL RESTIC

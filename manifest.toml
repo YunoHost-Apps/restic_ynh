@@ -58,6 +58,12 @@ ram.runtime = "50M"
     type = "boolean"
     default = true
 
+    [install.custom]
+    ask.en = "Should Restic backup with your customized hooks?"
+    ask.fr = "Restic doit-il exécuter vos hooks de sauvegarde personnalisés ?"
+    type = "boolean"
+    default = true
+
     [install.apps]
     ask.en = "Which apps should Restic backup ?"
     ask.fr = "Quelles applications doivent être sauvegardées par Restic ?"

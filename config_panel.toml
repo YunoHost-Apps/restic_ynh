@@ -61,6 +61,11 @@ name.fr = "Paramètres de Restic"
         ask.fr = "Données du serveur et des utilisateurs (dossier home et e-mails)"
         type = "boolean"
 
+        [main.content.custom]
+        ask.en = "Backup with your optional customized hooks"
+        ask.fr = "Sauvegarder avec vos éventuels hooks personnalisés"
+        type = "boolean"
+
         [main.content.data_multimedia]
         ask.en = "Multimedia"
         ask.fr = "Multimédia"
