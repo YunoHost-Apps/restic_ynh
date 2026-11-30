@@ -21,6 +21,9 @@ ynh_app_setting_set --key=check_read_data_on_calendar --value="$check_read_data_
 forget_policy="--keep-daily 7 --keep-weekly 4 --keep-monthly 6 --keep-yearly 2"
 ynh_app_setting_set --key=forget_policy --value="$forget_policy"
 
+# Set default additional Restic options for backups
+ynh_app_setting_set --key=restic_flags --value=""
+
 ynh_app_setting_set --key=last_run --value="never"
 ynh_app_setting_set --key=state --value="the first backup will be launched soon"
 ynh_app_setting_set --key=backup_core_only --value=0

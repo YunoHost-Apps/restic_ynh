@@ -59,8 +59,8 @@ ram.runtime = "50M"
     default = true
 
     [install.custom]
-    ask.en = "Should Restic backup with your customized hooks?"
-    ask.fr = "Restic doit-il exécuter vos hooks de sauvegarde personnalisés ?"
+    ask.en = "Should Restic backup with your [customized hooks](https://doc.yunohost.org/en/admin/backups/include_exclude_files/)?"
+    ask.fr = "Restic doit-il exécuter vos [hooks de sauvegarde personnalisés](https://doc.yunohost.org/fr/admin/backups/include_exclude_files/) ?"
     type = "boolean"
     default = true
 
