@@ -58,6 +58,14 @@ ram.runtime = "50M"
     type = "boolean"
     default = true
 
+    [install.custom]
+    ask.en = "Should Restic backup with your customized hooks?"
+    ask.fr = "Restic doit-il exécuter vos hooks de sauvegarde personnalisés ?"
+    help.en = "See [Include or exclude files](https://doc.yunohost.org/en/admin/backups/include_exclude_files/) page on YunoHost documentation"
+    help.fr = "Voir la page [Inclure/exclure des fichiers](https://doc.yunohost.org/fr/admin/backups/include_exclude_files/) de la documentation YunoHost"
+    type = "boolean"
+    default = true
+
     [install.apps]
     ask.en = "Which apps should Restic backup ?"
     ask.fr = "Quelles applications doivent être sauvegardées par Restic ?"

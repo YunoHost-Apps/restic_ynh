@@ -10,6 +10,10 @@
   `systemctl start __APP___check`
 - Lancer une vérification complète des sauvegardes (cela lit toutes les données sauvegardées, ce qui peut prendre du temps) :
   `systemctl start __APP___check_read_data`
+- Ajouter des options supplémentaires lors de la création des instantanés (par exemple pour les étiqueter) :
+  `yunohost app setting __APP__ restic_flags -v "--tag MonTag"`
+
+Ces options peuvent aussi être définies dans le **Panneau de configuration**, section **Configuration avancée** → **Options Restic supplémentaires pour les sauvegardes**. Les étiquettes permettent ensuite de filtrer les instantanés, par exemple : `./restic snapshots --tag MonTag`.
 
 ### Comment vérifier si les sauvegardes ont réussi
 
