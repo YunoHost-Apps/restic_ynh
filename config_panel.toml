@@ -62,8 +62,10 @@ name.fr = "Paramètres de Restic"
         type = "boolean"
 
         [main.content.custom]
-        ask.en = "Backup with your optional [customized hooks](https://doc.yunohost.org/en/admin/backups/include_exclude_files/)"
-        ask.fr = "Sauvegarder avec vos éventuels [hooks personnalisés](https://doc.yunohost.org/fr/admin/backups/include_exclude_files/)"
+        ask.en = "Backup with your optional customized hooks"
+        ask.fr = "Sauvegarder avec vos éventuels hooks personnalisés"
+        help.en = "See [Include or exclude files](https://doc.yunohost.org/en/admin/backups/include_exclude_files/) page on YunoHost documentation"
+        help.fr = "Voir la page [Inclure/exclure des fichiers](https://doc.yunohost.org/fr/admin/backups/include_exclude_files/) de la documentation YunoHost"
         type = "boolean"
 
         [main.content.data_multimedia]
