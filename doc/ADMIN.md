@@ -5,6 +5,9 @@
 - Trigger a backup manually: `systemctl start __APP__`
 - Trigger a backup consistency check: `systemctl start __APP___check`
 - Trigger a complete check of the backups (this reads all the backed up data, it can take some time): `systemctl start __APP___check_read_data`
+- Add extra options when creating snapshots (for example to tag them): `yunohost app setting __APP__ restic_flags -v "--tag MyTag"`
+
+These options can also be set in the **Config Panel** under **Advanced configuration** → **Additional Restic options for backups**. Tags can then be used to filter snapshots, for example: `./restic snapshots --tag MyTag`.
 
 ### How to verify if backups succeeded
 

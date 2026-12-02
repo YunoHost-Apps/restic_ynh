@@ -9,6 +9,7 @@ set -euo pipefail
 # Fetch information from YNH settings
 ###
 RESTIC_REPOSITORY_BASE=$(yunohost app setting __APP__ repository)
+RESTIC_FLAGS=$(ynh_app_setting_get --app=__APP__ --key=restic_flags)
 password=$(ynh_app_setting_get --app=__APP__ --key=passphrase)
 RESTIC_PASSWORD=$password
 HOME="/root"
@@ -54,7 +55,7 @@ do_backup() {
     load_ssh_agent
     pushd "$work_dir" > /dev/null
 
-    if ! $RESTIC_COMMAND backup -q ./ >&2; then
+    if ! $RESTIC_COMMAND backup $RESTIC_FLAGS -q ./ >&2; then
       ynh_print_warn "Failed to upload backup with Restic"
       exit 1
     fi

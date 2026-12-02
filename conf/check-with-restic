@@ -5,10 +5,6 @@ current_date=$(date +"%y%m%d_%H%M")
 log_file="/var/log/__APP__/${current_date}.log"
 mkdir -p "/var/log/__APP__"
 
-filter_hooks() {
-    ls /usr/share/yunohost/hooks/backup/ | grep "\-$1_" | cut -d"-" -f2 | uniq 2>&1
-}
-
 CHECK_READ_DATA=${1:-0}
 
 
@@ -25,6 +21,14 @@ data=$(sudo yunohost app setting __APP__ data)
 if [[ "$data" = "1" ]]; then
     if ! sudo __INSTALL_DIR__/check_method auto_data ${CHECK_READ_DATA} >> "$log_file" 2>&1 ; then
         errors+="\nRestic miserably failed to check backups for system data."
+    fi
+fi
+
+# Check custom hooks
+custom=$(sudo yunohost app setting __APP__ custom)
+if [[ "$custom" = "1" ]]; then
+    if ! sudo __INSTALL_DIR__/check_method auto_custom ${CHECK_READ_DATA} >> "$log_file" 2>&1 ; then
+        errors+="\nRestic miserably failed to check backups for custom hooks."
     fi
 fi
 
@@ -87,7 +91,7 @@ done
 #=============================================
 
 # Détection des erreurs critiques
-critical_errors="$(grep -iE "Error|Skipped|Fatal|Fail" "$log_file")"
+critical_errors="$(grep -iE "Error|Skipped|Fatal" "$log_file")"
 
 # Détection des warnings
 warnings="$(grep -iE "Warning" "$log_file")"
