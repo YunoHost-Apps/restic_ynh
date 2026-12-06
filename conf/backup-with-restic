@@ -6,7 +6,26 @@ log_file="/var/log/__APP__/${current_date}.log"
 mkdir -p "/var/log/__APP__"
 
 filter_hooks() {
-    ls /usr/share/yunohost/hooks/backup/ /etc/yunohost/hooks.d/backup/ | grep "\-$1_" | cut -d"-" -f2 | uniq 2>&1
+    local hook_dir="/usr/share/yunohost/hooks/backup"
+    [ "$1" = "custom" ] && hook_dir="/etc/yunohost/hooks.d/backup"
+
+    local hook
+    for hook in "$hook_dir"/*; do
+        [ -f "$hook" ] || continue
+
+        # YunoHost expects hook names, without priority or extension
+        hook="${hook##*/}"
+        hook="${hook#*-}"
+        hook="${hook%.*}"
+
+        # Every hook in the custom directory is included, whatever its name.
+        if [ "$1" = "custom" ]; then
+            echo "$hook"
+        # Built-in hooks are filtered by category (conf_* / data_*).
+        elif [[ "$hook" == "$1"_* ]]; then
+            echo "$hook"
+        fi
+    done
 }
 
 # Some apps need to be stopped to be backed up
@@ -40,8 +59,12 @@ fi
 # Backup custom hooks
 custom=$(sudo yunohost app setting __APP__ custom)
 if [[ "$custom" = "1" ]]; then
-    if ! sudo yunohost backup create -n auto_custom --method __APP___app --system $(filter_hooks custom) >> "$log_file" 2>&1 ; then
-        errors+="\nThe backup miserably failed to backup custom hooks."
+    hooks=$(filter_hooks custom)
+    # An empty --system argument makes YunoHost backup everything, so skip it.
+    if [[ -n "$hooks" ]]; then
+        if ! sudo yunohost backup create -n auto_custom --method __APP___app --system $hooks >> "$log_file" 2>&1 ; then
+            errors+="\nThe backup miserably failed to backup custom hooks."
+        fi
     fi
 fi
 
