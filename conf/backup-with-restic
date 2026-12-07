@@ -10,8 +10,7 @@ filter_hooks() {
     [ "$1" = "custom" ] && hook_dir="/etc/yunohost/hooks.d/backup"
 
     local hook
-    for hook in "$hook_dir"/*; do
-        [ -f "$hook" ] || continue
+    for hook in $(sudo ls -1 "$hook_dir"); do
 
         # YunoHost expects hook names, without priority or extension
         hook="${hook##*/}"
